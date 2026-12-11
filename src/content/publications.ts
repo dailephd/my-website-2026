@@ -10,6 +10,7 @@ export const publications: Publication[] = [
       { name: 'Dai Le', isProfileOwner: true },
       { name: 'Minsu Kim' },
     ],
+    contributionNote: 'Subrata Dev, Keiran Stevenson, and Dai Le contributed equally.',
     year: 2026,
     journal: 'Science Advances',
     volume: 12,

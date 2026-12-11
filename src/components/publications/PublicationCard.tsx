@@ -49,6 +49,12 @@ export default function PublicationCard({ publication }: { publication: Publicat
         </p>
       ) : null}
 
+      {publication.contributionNote ? (
+        <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+          {publication.contributionNote}
+        </p>
+      ) : null}
+
       {venueLabel ? (
         <p className="mt-1 text-sm text-[var(--color-text-secondary)]">{venueLabel}</p>
       ) : null}
