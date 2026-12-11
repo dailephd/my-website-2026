@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import PublicationCard from '@/components/publications/PublicationCard';
 import PublicationList from '@/components/publications/PublicationList';
+import { getPublicationById } from '@/lib/content';
 import type { Publication } from '@/types/publication';
 
 const publication: Publication = {
@@ -71,6 +72,25 @@ describe('publication components', () => {
     expect(markup).toContain('2024');
     expect(markup).not.toContain('DOI');
     expect(markup).not.toContain('<a ');
+  });
+
+  it('renders the verified contribution note only on its publication card', () => {
+    const paper = getPublicationById('dev-2026-efflux-rebinding');
+    const otherPaper = getPublicationById('le-2023-dissociation-kinetics');
+    if (!paper || !otherPaper) throw new Error('Required publication records are missing.');
+
+    const markup = renderToStaticMarkup(<PublicationCard publication={paper} />);
+    expect(markup).toMatch(
+      /Subrata Dev, Keiran Stevenson, <strong[^>]*>Dai Le<\/strong>, Minsu Kim/,
+    );
+    expect(markup).toMatch(
+      /Minsu Kim<\/p><p[^>]*>Subrata Dev, Keiran Stevenson, and Dai Le contributed equally\.<\/p>/,
+    );
+    expect(markup).toContain('href="https://doi.org/10.1126/sciadv.aea7983"');
+    expect(markup).toContain('author={Dev, Subrata and Stevenson, Keiran and Le, Dai and Kim, Minsu}');
+    expect(renderToStaticMarkup(<PublicationCard publication={otherPaper} />)).not.toContain(
+      'contributed equally',
+    );
   });
 
   it('renders a publication card list and a transparent empty state', () => {

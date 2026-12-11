@@ -24,6 +24,7 @@ export interface Publication {
   id: string;
   title: string;
   authors: PublicationAuthor[];
+  contributionNote?: string;
   year?: number;
   month?: number | string;
   journal?: string;
